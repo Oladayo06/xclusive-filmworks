@@ -15,12 +15,7 @@ const items = [
             items.map((item) => (
                 <>
                     <div class="item">
-                        <img
-                            class="item-bg"
-                            src={item.image}
-                            alt=""
-                            aria-hidden="true"
-                        />
+                        <img class="item-bg" src={item.image} alt="" aria-hidden="true" loading="lazy" />
                         <div class="item-overlay" />
                         <span class="item-label">{item.label}</span>
                     </div>

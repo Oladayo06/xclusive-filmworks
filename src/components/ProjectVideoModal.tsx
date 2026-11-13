@@ -83,7 +83,9 @@ export default function ProjectVideoModal({
           justifyContent: 'center',
         }}
       >
-        ▶
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 2 }}>
+          <path d="M8 5v14l11-7z" />
+        </svg>
       </button>
 
       {isOpen && (
