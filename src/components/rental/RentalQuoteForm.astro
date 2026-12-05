@@ -1,0 +1,189 @@
+---
+---
+
+<section id="quote" class="rental-quote">
+    <div class="rental-quote__inner">
+        <div class="rental-quote__intro">
+            <p class="section-eyebrow">Last Step</p>
+            <h2 class="section-title">Request a Quote</h2>
+            <p class="section-copy">
+                Tell us your dates and what you need — we'll confirm
+                availability and pricing by email.
+            </p>
+
+            <div class="rental-quote__notice">
+                <strong>Before you book:</strong> Valid photo ID is required at
+                collection and the booking name and ID must match. A separate
+                refundable cash security deposit is payable at pickup, in
+                addition to the rental fee. Equipment is pickup-only — no
+                delivery or shipping.
+            </div>
+        </div>
+
+        <form class="rental-form" id="rental-quote-form">
+            <div class="rental-form__row">
+                <div class="rental-form__field">
+                    <label for="r-name">Full name</label>
+                    <input id="r-name" name="name" type="text" required />
+                </div>
+                <div class="rental-form__field">
+                    <label for="r-email">Email</label>
+                    <input id="r-email" name="email" type="email" required />
+                </div>
+            </div>
+            <div class="rental-form__row">
+                <div class="rental-form__field">
+                    <label for="r-phone">Phone</label>
+                    <input id="r-phone" name="phone" type="tel" />
+                </div>
+                <div class="rental-form__field">
+                    <label for="r-company">
+                        Production / Company (optional)
+                    </label>
+                    <input id="r-company" name="company" type="text" />
+                </div>
+            </div>
+            <div class="rental-form__row">
+                <div class="rental-form__field">
+                    <label for="r-start">Collection date</label>
+                    <input id="r-start" name="startDate" type="date" required />
+                </div>
+                <div class="rental-form__field">
+                    <label for="r-end">Return date</label>
+                    <input id="r-end" name="endDate" type="date" required />
+                </div>
+            </div>
+            <div class="rental-form__field">
+                <label for="r-equipment">Equipment needed</label>
+                <textarea
+                    id="r-equipment"
+                    name="equipment"
+                    rows="5"
+                    placeholder="Use 'Add to Kit' above, or list what you need here."
+                ></textarea>
+            </div>
+            <div class="rental-form__field">
+                <label for="r-notes">Additional notes</label>
+                <textarea
+                    id="r-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Anything else we should know?"
+                ></textarea>
+            </div>
+
+            <p class="form-status" data-status></p>
+            <button
+                type="submit"
+                class="rental-btn rental-btn--filled rental-form__submit"
+            >
+                Send Request
+            </button>
+        </form>
+    </div>
+</section>
+
+<style>
+    .rental-quote {
+        background: var(--color-bg);
+        padding: clamp(56px, 9vw, 92px) var(--section-padding-x);
+    }
+    .rental-quote__inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 60px;
+    }
+    @media (max-width: 900px) {
+        .rental-quote__inner {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+    }
+    .rental-quote__notice {
+        margin-top: 28px;
+        padding: 18px 20px;
+        border-radius: 12px;
+        background: rgba(201, 164, 99, 0.08);
+        border: 1px solid rgba(201, 164, 99, 0.3);
+        font-family: var(--font-body);
+        font-size: 13px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.75);
+    }
+    .rental-quote__notice strong {
+        color: var(--color-accent-media);
+    }
+
+    .rental-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .rental-form__row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+    @media (max-width: 560px) {
+        .rental-form__row {
+            grid-template-columns: 1fr;
+        }
+    }
+    .rental-form__field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .rental-form__field label {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+    }
+    .rental-form__field input,
+    .rental-form__field textarea {
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        padding: 12px 14px;
+        color: #fff;
+        resize: vertical;
+    }
+    .rental-form__field input:focus,
+    .rental-form__field textarea:focus {
+        outline: none;
+        border-color: var(--color-accent-media);
+    }
+    .rental-form__submit {
+        align-self: flex-start;
+        border: none;
+        cursor: pointer;
+        margin-top: 4px;
+    }
+</style>
+
+<script>
+    import { attachFormHandler } from "../../lib/formSubmit";
+
+    const form = document.getElementById(
+        "rental-quote-form",
+    ) as HTMLFormElement | null;
+    if (form) attachFormHandler(form, "Equipment Rental");
+
+    const equipmentField = document.getElementById(
+        "r-equipment",
+    ) as HTMLTextAreaElement | null;
+
+    document.addEventListener("rental:prefill", (e) => {
+        const detail = (e as CustomEvent).detail;
+        if (!equipmentField || !detail?.text) return;
+        equipmentField.value = detail.append
+            ? `${equipmentField.value}\n${detail.text}`
+            : detail.text;
+    });
+</script>

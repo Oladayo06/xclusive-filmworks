@@ -28,16 +28,23 @@ export function attachFormHandler(form: HTMLFormElement, formType: string) {
                 body: JSON.stringify(payload),
             })
 
-            if (!res.ok) throw new Error('Request failed')
+            if (!res.ok) {
+                const message =
+                    res.status === 400
+                        ? 'Please fill in your name and email before submitting.'
+                        : 'Something went wrong. Please try again or email us directly.'
+                throw new Error(message)
+            }
 
             if (statusEl) {
                 statusEl.textContent = "Thanks — we've received your message and will be in touch soon."
                 statusEl.className = 'form-status success'
             }
             form.reset()
-        } catch {
+        } catch (err) {
             if (statusEl) {
-                statusEl.textContent = 'Something went wrong. Please try again or email us directly.'
+                statusEl.textContent =
+                    err instanceof Error ? err.message : 'Something went wrong. Please try again or email us directly.'
                 statusEl.className = 'form-status error'
             }
         } finally {

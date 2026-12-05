@@ -1,0 +1,133 @@
+---
+const policies = [
+    {
+        q: "Booking, Payment & Rental Period",
+        a: "Orders are placed online through the website — rental dates, items and quantities are selected and the rental fee is paid online to confirm the order. A rental day is a 24-hour period from the agreed collection time; late returns may incur an additional day\u2019s charge or late fee. Weekend and multi-day rates may be offered at checkout or by quote.",
+    },
+    {
+        q: "Collection, Return & ID Verification",
+        a: "Collection and return are by appointment at the designated pickup location, in person, unless an exception is approved in writing. Valid photo ID (passport or driving licence) is required at collection and the booking name, payment details and ID must match. Every item is inspected and tested before handover, with condition, serial numbers and accessories checked and recorded.",
+    },
+    {
+        q: "Damage, Loss & Theft",
+        a: "The renter is responsible for equipment from collection until it is checked back in. Damage, loss, theft, liquid exposure, impact, misuse or failure to return accessories may result in repair, replacement or reasonable administrative costs. Equipment must not be left unattended in vehicles or unsecured locations.",
+    },
+    {
+        q: "Refunds & Cancellations",
+        a: "Cancellation more than 72 hours before collection: full refund of rental fees, less any clearly disclosed non-refundable costs. Within 72 hours: fees may be retained or partial credit offered depending on rebooking. If we cancel or cannot supply booked equipment, you receive a full refund or an equivalent replacement with approval.",
+    },
+    {
+        q: "Security Deposit & Insurance",
+        a: "A refundable security deposit (disclosed before booking) is returned after inspection, typically within 5–7 working days. Production insurance covering hired equipment is strongly recommended and may be required for higher-value rentals — the deposit is security, not insurance, and may not cover the full cost of damage, loss or theft.",
+    },
+    {
+        q: "Drone, Media & Data",
+        a: "Drone renters are responsible for operating legally and checking current CAA requirements, airspace restrictions and site rules — rental does not grant flight permission. Rental media is supplied only where stated; customers are responsible for backing up footage and securely deleting data before return.",
+    },
+    {
+        q: "Compatibility & Cleaning",
+        a: "Customers must confirm compatibility with their camera, lens, rig and power system before booking — ask us if unsure, we can help build a compatible kit. Equipment must be returned clean and free from residue, mud, food, liquids and excessive dust; additional cleaning or missing consumables may be charged.",
+    },
+    {
+        q: "Hire Acceptance",
+        a: "By collecting equipment, the renter agrees to these rental terms, accepts the recorded condition of the equipment and confirms responsibility for safe use, return and any applicable charges.",
+    },
+];
+---
+
+<section class="rental-policies">
+    <div class="rental-policies__inner">
+        <p class="section-eyebrow">Know Before You Book</p>
+        <h2 class="section-title">Rental Policies</h2>
+
+        <div class="policy-accordion">
+            {policies.map((p, i) => (
+                <div class="policy-item">
+                    <button
+                        class="policy-item__trigger"
+                        aria-expanded="false"
+                        data-index={i}
+                    >
+                        <span>{p.q}</span>
+                        <span class="policy-item__plus">+</span>
+                    </button>
+                    <div class="policy-item__panel">
+                        <div class="policy-item__panel-inner">
+                            <p>{p.a}</p>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .rental-policies {
+        background: var(--color-bg);
+        padding: clamp(56px, 9vw, 92px) var(--section-padding-x);
+    }
+    .rental-policies__inner {
+        max-width: 880px;
+        margin: 0 auto;
+    }
+    .policy-accordion {
+        margin-top: 36px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .policy-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .policy-item__trigger {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: none;
+        border: none;
+        color: #fff;
+        font-family: var(--font-heading);
+        font-size: 17px;
+        text-align: left;
+        padding: 22px 4px;
+        cursor: pointer;
+    }
+    .policy-item__plus {
+        font-size: 22px;
+        color: var(--color-accent-media);
+        transition: transform 220ms ease;
+        font-family: var(--font-body);
+    }
+    .policy-item__trigger[aria-expanded="true"] .policy-item__plus {
+        transform: rotate(45deg);
+    }
+    .policy-item__panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 280ms ease;
+    }
+    .policy-item__panel-inner {
+        overflow: hidden;
+    }
+    .policy-item__trigger[aria-expanded="true"] + .policy-item__panel {
+        grid-template-rows: 1fr;
+    }
+    .policy-item__panel p {
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.65);
+        padding: 0 4px 24px;
+    }
+</style>
+
+<script>
+    document
+        .querySelectorAll<HTMLButtonElement>(".policy-item__trigger")
+        .forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+                const isOpen = trigger.getAttribute("aria-expanded") === "true";
+                trigger.setAttribute("aria-expanded", String(!isOpen));
+            });
+        });
+</script>

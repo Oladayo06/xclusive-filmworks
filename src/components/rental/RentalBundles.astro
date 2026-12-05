@@ -1,0 +1,233 @@
+---
+const bundles = [
+    {
+        name: "Creator / Interview Kit",
+        contents:
+            "FX3A + 50mm Lens + Monitor + Tripod + Hollyland Wireless Audio",
+        price: 195,
+    },
+    {
+        name: "Podcast / 4-Person Video Kit",
+        contents:
+            "FX3A + Hollyland 4-Transmitter Audio + 3-Light GVM Kit + Teleprompter",
+        price: 225,
+    },
+    {
+        name: "Commercial Lighting Kit",
+        contents:
+            "3× GVM RGB Panels with Softboxes + NEEWER Spotlight + Stands/C-Stands",
+        price: 95,
+    },
+    {
+        name: "Run-and-Gun Kit",
+        contents:
+            "FX3A + Lens + DJI RS5 Gimbal + Monitor + Media/Power Accessories",
+        price: 175,
+    },
+    {
+        name: "Aerial B-Roll Kit",
+        contents: "DJI Mini 5 Pro Combo + ND Filters",
+        price: 85,
+    },
+];
+---
+
+<section id="bundles" class="rental-bundles">
+    <div class="rental-bundles__inner">
+        <p class="section-eyebrow">Curated Packages</p>
+        <h2 class="section-title">Featured Kits & Bundles</h2>
+        <p class="section-copy">
+            Pre-built combinations for common shoots — or use these as a
+            starting point and swap in anything from the full catalogue below.
+        </p>
+
+        <div class="bundle-grid">
+            {bundles.map((b) => (
+                        <div class="bundle-card">
+          <h3 class="bundle-card__name">{b.name}</h3>
+          <p class="bundle-card__contents">{b.contents}</p>
+          <p class="bundle-card__price">From <span>£{b.price}</span>/day</p>
+
+          <div class="bundle-card__days">
+            <label>Rental days</label>
+            <div class="bundle-card__stepper" data-days="1">
+              <button type="button" class="bundle-card__step" data-step="-1" aria-label="Decrease days">–</button>
+              <span class="bundle-card__days-value">1</span>
+              <button type="button" class="bundle-card__step" data-step="1" aria-label="Increase days">+</button>
+            </div>
+          </div>
+
+          <button
+            class="rental-btn rental-btn--outline bundle-card__cta"
+            data-bundle-name={b.name}
+            data-bundle-contents={b.contents}
+            data-bundle-price={b.price}
+          >
+            Request This Kit
+          </button>
+        </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .rental-bundles {
+        background: var(--color-surface-bronze, #171209);
+        padding: clamp(56px, 9vw, 92px) var(--section-padding-x);
+    }
+    .rental-bundles__inner {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .section-eyebrow {
+        font-family: var(--font-body);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--color-accent-media);
+        margin-bottom: 10px;
+    }
+    .section-title {
+        font-family: var(--font-heading);
+        font-size: clamp(28px, 4vw, 44px);
+        color: var(--color-text);
+        margin-bottom: 14px;
+    }
+    .section-copy {
+        font-family: var(--font-body);
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 560px;
+        margin-bottom: 44px;
+        line-height: 1.6;
+    }
+    .bundle-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        column-gap: 24px;
+        row-gap: 28px;
+    }
+    .bundle-card {
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(201, 164, 99, 0.3);
+        border-radius: 16px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+            border-color 220ms ease,
+            transform 220ms ease;
+    }
+    .bundle-card:hover {
+        border-color: border-color: var(--color-accent-media); transform: translateY(-4px);
+        transform: translateY(-4px);
+    }
+    .bundle-card__name {
+        font-family: var(--font-heading);
+        font-size: 19px;
+        color: #fff;
+    }
+    .bundle-card__contents {
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.5;
+        flex-grow: 1;
+    }
+    .bundle-card__price {
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.55);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .bundle-card__price span {
+        font-size: 20px;
+        color: var(--color-accent-media);
+        font-weight: 700;
+        text-transform: none;
+    }
+    .bundle-card__days {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 10px;
+     margin-top: 4px;
+    }
+.bundle-card__days label {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.55);
+}
+.bundle-card__stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(201, 164, 99, 0.35);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bundle-card__step {
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  width: 30px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+}
+.bundle-card__step:hover { background: var(--color-accent-media); color: #141414; }
+.bundle-card__days-value {
+  width: 28px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #fff;
+}
+    .bundle-card__cta {
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        font-family: var(--font-body);
+    }
+</style>
+
+<script>
+  function effectiveRate(rate: number, days: number): number {
+    return days >= 3 ? rate * 0.8 : rate
+  }
+
+  document.querySelectorAll<HTMLElement>('.bundle-card__stepper').forEach((stepper) => {
+    const valueEl = stepper.querySelector<HTMLElement>('.bundle-card__days-value')!
+    stepper.querySelectorAll<HTMLButtonElement>('.bundle-card__step').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.dataset.step)
+        const current = Number(stepper.dataset.days || '1')
+        const next = Math.max(1, Math.min(30, current + delta))
+        stepper.dataset.days = String(next)
+        valueEl.textContent = String(next)
+      })
+    })
+  })
+
+  document.querySelectorAll<HTMLButtonElement>('.bundle-card__cta').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.bundleName || ''
+      const contents = btn.dataset.bundleContents || ''
+      const price = Number(btn.dataset.bundlePrice || 0)
+      const stepper = btn.closest('.bundle-card')?.querySelector<HTMLElement>('.bundle-card__stepper')
+      const days = Number(stepper?.dataset.days || '1')
+
+      const total = effectiveRate(price, days) * days
+      const discountNote = days >= 3 ? ' (20% multi-day discount applied)' : ''
+      const text = `Bundle: ${name}\nIncludes: ${contents}\nDuration: ${days} day${days > 1 ? 's' : ''}\nEstimated total: £${total.toFixed(0)}${discountNote}\n`
+
+      document.dispatchEvent(new CustomEvent('rental:prefill', { detail: { text, append: false } }))
+      document.querySelector('#quote')?.scrollIntoView({ behavior: 'smooth' })
+    })
+  })
+</script>

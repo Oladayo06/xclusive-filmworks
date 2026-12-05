@@ -1,0 +1,775 @@
+---
+const slugify = (s: string) =>
+    s
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+
+const rawItems = [
+    {
+        name: "Sony FX3A Cinema Camera",
+        category: "Cameras",
+        rate: 95,
+        desc: "Compact full-frame cinema camera for professional video, documentary, commercial and run-and-gun production. Cinematic low-light performance, 4K high-frame-rate recording, S-Log3/S-Cinetone. Includes body, top handle (if supplied), batteries, charger and case.",
+    },
+    {
+        name: "Osee G7 Pro Camera Monitor",
+        category: "Monitors & Video",
+        rate: 25,
+        desc: "Bright, production-friendly on-camera monitor for exposure, focus and framing. Ideal for handheld, tripod, gimbal and director/client monitoring. Includes power and mounting accessories.",
+    },
+    {
+        name: "Sirui Astra 50mm Lens",
+        category: "Lenses",
+        rate: 30,
+        desc: "Full-frame Sony E-mount 50mm anamorphic prime for cinematic widescreen character, stylised portraits, narrative scenes, commercials and music videos.",
+    },
+    {
+        name: "Sirui Aurora 24mm Lens",
+        category: "Lenses",
+        rate: 30,
+        desc: "Full-frame Sony E-mount 24mm prime suited to interiors, establishing shots, handheld work, documentary and environmental storytelling.",
+    },
+    {
+        name: "Viltrox 50mm FE AF Pro f/1.4",
+        category: "Lenses",
+        rate: 35,
+        desc: "Full-frame Sony E-mount fast autofocus 50mm prime for low-light shooting, subject separation and portrait-style imagery.",
+    },
+    {
+        name: "DJI Mini 5 Pro Combo Drone",
+        category: "Drones",
+        rate: 75,
+        desc: "Compact aerial platform for travel, establishing shots, real estate, events and production B-roll. Combo includes controller, batteries, charging hub and accessories.",
+    },
+    {
+        name: "DJI RS5 Gimbal",
+        category: "Stabilisation",
+        rate: 45,
+        desc: "Professional camera stabiliser for smooth tracking, walking shots and dynamic commercial/content work. Payload compatibility must be checked.",
+    },
+    {
+        name: "DJI Osmo Mobile 7P",
+        category: "Stabilisation",
+        rate: 20,
+        desc: "Lightweight smartphone stabiliser for creators, social content, behind-the-scenes and mobile filmmaking.",
+    },
+    {
+        name: "Hollyland Max Mark 2 — 4 Transmitters",
+        category: "Audio",
+        rate: 45,
+        desc: "Wireless microphone system for interviews, podcasts, panels and multi-person content. Four-transmitter setup for flexible multi-speaker capture.",
+    },
+    {
+        name: "GVM 1200D 50W RGB LED Panel — 3-Pack with Softboxes",
+        category: "Lighting",
+        rate: 60,
+        desc: "Three-light RGB kit for interviews, podcasts, product shoots and music videos. Price is for the complete three-light kit.",
+    },
+    {
+        name: "NEEWER FL10 LED Spotlight",
+        category: "Lighting",
+        rate: 20,
+        desc: "Focused LED spotlight for accents, dramatic effects and controlled beam lighting.",
+    },
+    {
+        name: "Elgato XL Teleprompter",
+        category: "Media & Accessories",
+        rate: 35,
+        desc: "Large-format teleprompter for presenter-led video, interviews, explainers and corporate content.",
+    },
+    {
+        name: "Blackmagic ProDock",
+        category: "Monitors & Video",
+        rate: 25,
+        desc: "Production connectivity and workflow accessory for compatible Blackmagic camera systems.",
+    },
+    {
+        name: "Godox V1 Pro Speedlite",
+        category: "Photography",
+        rate: 25,
+        desc: "Round-head flash with professional, even light for event photography, portraits and hybrid photo/video productions.",
+    },
+    {
+        name: "20ft × 10ft (6m × 3m) Backdrop Stand",
+        category: "Studio & Backdrops",
+        rate: 25,
+        desc: "Large adjustable backdrop support for interviews, portraits, product shoots, video sets and events.",
+    },
+    {
+        name: "Abstract Backdrops",
+        category: "Studio & Backdrops",
+        rate: 15,
+        desc: "A selection of visual backdrops for distinctive interview, portrait, podcast and content environments.",
+    },
+    {
+        name: "Heavy-Duty Cayer Video Tripod",
+        category: "Grip & Support",
+        rate: 25,
+        desc: "Stable support for cinema/video cameras, interviews and production monitoring.",
+    },
+    {
+        name: "Heavy-Duty Tripod Wheels",
+        category: "Grip & Support",
+        rate: 10,
+        desc: "Dolly-style wheels to reposition compatible tripod setups on suitable studio floors.",
+    },
+    {
+        name: "C-Stands",
+        category: "Grip & Support",
+        rate: 15,
+        unit: "each",
+        desc: "Robust grip support for lighting, flags, diffusion and overhead setups.",
+    },
+    {
+        name: "Tripod Stands",
+        category: "Grip & Support",
+        rate: 8,
+        unit: "each",
+        desc: "Lightweight support stands for lighting, modifiers, small accessories and general production use.",
+    },
+    {
+        name: "Neewer PS099F 6600mAh V-Mount Battery",
+        category: "Power",
+        rate: 20,
+        unit: "each",
+        desc: "Portable power for compatible cinema cameras, monitors, lights and accessories.",
+    },
+    {
+        name: "Director's Chair",
+        category: "Grip & Support",
+        rate: 10,
+        desc: "Classic elevated director\u2019s chair for set, talent, client, interview or production-office use.",
+    },
+    {
+        name: "SD Cards & Card Readers",
+        category: "Media & Accessories",
+        rate: 10,
+        fromPrice: true,
+        desc: "Media and transfer accessories for production, backup and ingest workflows.",
+    },
+    {
+        name: "ND Filters + Step-Up/Step-Down Rings",
+        category: "Media & Accessories",
+        rate: 15,
+        desc: "Filter kit for exposure control in bright conditions and adapting filter sizes across compatible lenses.",
+    },
+];
+
+const items = rawItems.map((item) => ({ ...item, slug: slugify(item.name) }));
+const categories = [
+    "All",
+    "Cameras",
+    "Lenses",
+    "Monitors & Video",
+    "Drones",
+    "Stabilisation",
+    "Audio",
+    "Lighting",
+    "Grip & Support",
+    "Studio & Backdrops",
+    "Power",
+    "Media & Accessories",
+    "Photography",
+];
+---
+
+<section id="catalogue" class="rental-catalogue">
+    <div class="rental-catalogue__inner">
+        <p class="section-eyebrow">Full Inventory</p>
+        <h2 class="section-title">Build Your Kit</h2>
+        <p class="section-copy">
+            Browse by category, choose a quantity, add what you need, and we'll
+            turn it into a quote request — no account or payment required to
+            start.
+        </p>
+
+        <div class="rental-filters">
+            {categories.map((cat, i) => (
+                <button
+                    class="rental-filter"
+                    data-category={cat}
+                    class:list={[{ "is-active": i === 0 }]}
+                >
+                    {cat}
+                </button>
+            ))}
+        </div>
+
+        <div class="catalogue-layout">
+            <div class="catalogue-grid">
+                {items.map((item) => (
+                    <div class="item-card" data-category={item.category}>
+                        <div class="item-card__image">
+                            <img
+                                src={`/images/rentals/items/${item.slug}.jpg`}
+                                alt={item.name}
+                                loading="lazy"
+                                onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('is-placeholder')"
+                            />
+                        </div>
+                        <div class="item-card__body">
+                            <div class="item-card__top">
+                                <span class="item-card__category">
+                                    {item.category}
+                                </span>
+                                <span class="item-card__rate">
+                                    {item.fromPrice ? "From " : ""}£{item.rate}
+                                    {item.unit ? ` ${item.unit}` : ""}
+                                    <small>/day</small>
+                                </span>
+                            </div>
+                            <h3 class="item-card__name">{item.name}</h3>
+                            <p class="item-card__desc">{item.desc}</p>
+
+                            <div class="item-card__controls">
+                                <div class="item-card__stepper" data-qty="1">
+                                    <button
+                                        type="button"
+                                        class="item-card__step"
+                                        data-step="-1"
+                                        aria-label="Decrease quantity"
+                                    >
+                                        –
+                                    </button>
+                                    <span class="item-card__qty-value">1</span>
+                                    <button
+                                        type="button"
+                                        class="item-card__step"
+                                        data-step="1"
+                                        aria-label="Increase quantity"
+                                    >
+                                        +
+                                    </button>
+                                </div>
+                                <button
+                                    class="item-card__add"
+                                    data-item-name={item.name}
+                                    data-item-rate={item.rate}
+                                >
+                                    + Add to Kit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            <aside class="kit-panel" id="kit-panel">
+                <h3 class="kit-panel__title">Your Kit</h3>
+                <ul class="kit-panel__list" id="kit-list">
+                    <li class="kit-panel__empty">No items added yet.</li>
+                </ul>
+
+                <div class="kit-panel__days">
+                    <label for="kit-days">Rental duration (days)</label>
+                    <input type="number" id="kit-days" min="1" value="1" />
+                </div>
+
+                <div class="kit-panel__total">
+                    Estimated: <strong id="kit-total">£0</strong>
+                    <span
+                        id="kit-total-note"
+                        class="kit-panel__total-note"
+                    ></span>
+                </div>
+
+                <button
+                    class="rental-btn rental-btn--filled kit-panel__cta"
+                    id="kit-send"
+                >
+                    Request Kit
+                </button>
+                <p class="kit-panel__note">
+                    Set quantity before clicking "Add to Kit."
+                </p>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<style>
+    .rental-catalogue {
+        background: #ffffff;
+        padding: clamp(56px, 9vw, 92px) var(--section-padding-x);
+    }
+    .rental-catalogue__inner {
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+    .rental-catalogue .section-eyebrow {
+        font-family: var(--font-body);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: #a3791f;
+        margin-bottom: 10px;
+    }
+    .rental-catalogue .section-title {
+        font-family: var(--font-heading);
+        font-size: clamp(28px, 4vw, 44px);
+        color: #111;
+        margin-bottom: 14px;
+    }
+    .rental-catalogue .section-copy {
+        font-family: var(--font-body);
+        color: rgba(0, 0, 0, 0.6);
+        max-width: 560px;
+        margin-bottom: 32px;
+        line-height: 1.6;
+    }
+
+    .rental-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 32px;
+    }
+    .rental-filter {
+        font-family: var(--font-body);
+        font-size: 13px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.18);
+        background: transparent;
+        color: rgba(0, 0, 0, 0.6);
+        cursor: pointer;
+        transition: all 200ms ease;
+    }
+    .rental-filter:hover {
+        border-color: var(--color-accent-media);
+        color: #111;
+    }
+    .rental-filter.is-active {
+        background: var(--color-accent-media);
+        border-color: var(--color-accent-media);
+        color: #141414;
+        font-weight: 600;
+    }
+
+    .catalogue-layout {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 32px;
+        align-items: start;
+    }
+    @media (max-width: 980px) {
+        .catalogue-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .catalogue-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 18px;
+    }
+    .item-card {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+            border-color 220ms ease,
+            transform 220ms ease,
+            box-shadow 220ms ease;
+    }
+    .item-card:hover {
+        border-color: var(--color-accent-media);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(201, 164, 99, 0.18);
+    }
+    .item-card__image {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background: linear-gradient(135deg, #f2ece0, #e4d8bd);
+    }
+    .item-card__image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .item-card__image.is-placeholder::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #f2ece0, #e4d8bd);
+    }
+    .item-card__body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex-grow: 1;
+    }
+    .item-card__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-family: var(--font-body);
+    }
+    .item-card__category {
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(0, 0, 0, 0.4);
+    }
+    .item-card__rate {
+        font-size: 15px;
+        font-weight: 700;
+        color: #a3791f;
+    }
+    .item-card__rate small {
+        font-size: 10px;
+        font-weight: 400;
+        color: rgba(0, 0, 0, 0.35);
+    }
+    .item-card__name {
+        font-family: var(--font-heading);
+        font-size: 16px;
+        color: #111;
+        line-height: 1.25;
+    }
+    .item-card__desc {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: rgba(0, 0, 0, 0.55);
+        flex-grow: 1;
+    }
+
+    .item-card__controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+    }
+    .item-card__stepper {
+        display: flex;
+        align-items: center;
+        border: 1px solid rgba(0, 0, 0, 0.18);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .item-card__step {
+        background: #f7f3ea;
+        border: none;
+        width: 30px;
+        height: 36px;
+        font-size: 16px;
+        cursor: pointer;
+        color: #333;
+    }
+    .item-card__step:hover {
+        background: var(--color-accent-media);
+        color: #141414;
+    }
+    .item-card__qty-value {
+        width: 28px;
+        text-align: center;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: #333;
+        text-align: center;
+        font-family: var(--font-body);
+        font-size: 13px;
+    }
+    .item-card__add {
+        flex-grow: 1;
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        border-radius: 8px;
+        border: 1px solid rgba(201, 164, 99, 0.6);
+        background: transparent;
+        color: #a3791f;
+        cursor: pointer;
+        transition: all 200ms ease;
+    }
+    .item-card__add:hover,
+    .item-card__add.is-added {
+        background: var(--color-accent-media);
+        color: #141414;
+    }
+
+    .kit-panel {
+        position: sticky;
+        top: 100px;
+        background: #fff;
+        border: 3px solid var(--color-accent-media);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+    .kit-panel__title {
+        font-family: var(--font-heading);
+        font-size: 18px;
+        color: #111;
+        margin-bottom: 14px;
+    }
+    .kit-panel__days {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .kit-panel__days label {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        color: rgba(0, 0, 0, 0.6);
+    }
+    .kit-panel__days input {
+        width: 56px;
+        text-align: center;
+        font-family: var(--font-body);
+        font-size: 13px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+        padding: 6px 4px;
+        color: #333;
+    }
+    .kit-panel__total-note {
+        display: block;
+        font-size: 11px;
+        color: #a3791f;
+        margin-top: 4px;
+    }
+    .kit-panel__list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+        max-height: 260px;
+        overflow-y: auto;
+    }
+    .kit-panel__list :global(li) {
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: #333;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        padding-bottom: 6px;
+    }
+    .kit-panel__list :global(li span) {
+        color: inherit;
+    }
+    .kit-panel__list :global(.kit-panel__empty) {
+        color: rgba(0, 0, 0, 0.4) !important;
+        border-bottom: none;
+    }
+    .kit-panel__list :global(.kit-panel__remove) {
+        background: none;
+        border: none;
+        color: rgba(0, 0, 0, 0.4);
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .kit-panel__list :global(.kit-panel__remove):hover {
+        color: #a3791f;
+    }
+    .kit-panel__total {
+        font-family: var(--font-body);
+        font-size: 14px;
+        color: rgba(0, 0, 0, 0.7);
+        padding-top: 12px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        margin-bottom: 16px;
+    }
+    .kit-panel__total strong {
+        color: #a3791f;
+        font-size: 18px;
+    }
+
+    .kit-panel__note {
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: #a3791f;
+        /*color: rgba(0, 0, 0, 0.45);*/
+        margin-top: 70px;
+        margin-bottom: 0;
+        /*text-align: center;*/
+    }
+    .kit-panel__cta {
+        width: 100%;
+        text-align: center;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    type KitItem = { name: string; rate: number; qty: number };
+    let kit: KitItem[] = [];
+
+    const kitList = document.getElementById("kit-list")!;
+    const kitTotal = document.getElementById("kit-total")!;
+    const kitTotalNote = document.getElementById("kit-total-note")!;
+    const daysInput = document.getElementById("kit-days") as HTMLInputElement;
+
+    function getDays(): number {
+        return Math.max(1, Number(daysInput?.value || 1));
+    }
+
+    function effectiveRate(rate: number, days: number): number {
+        return days >= 3 ? rate * 0.8 : rate;
+    }
+
+    function renderKit() {
+        const days = getDays();
+
+        if (kit.length === 0) {
+            kitList.innerHTML =
+                '<li class="kit-panel__empty">No items added yet.</li>';
+            kitTotal.textContent = "£0";
+            kitTotalNote.textContent = "";
+            return;
+        }
+
+        kitList.innerHTML = kit
+            .map((item, i) => {
+                const lineTotal =
+                    effectiveRate(item.rate, days) * item.qty * days;
+                return `<li><span>${item.name} ×${item.qty} — £${lineTotal.toFixed(0)}</span><button class="kit-panel__remove" data-index="${i}" aria-label="Remove">✕</button></li>`;
+            })
+            .join("");
+
+        const total = kit.reduce(
+            (sum, i) => sum + effectiveRate(i.rate, days) * i.qty * days,
+            0,
+        );
+        kitTotal.textContent = `£${total.toFixed(0)}`;
+        kitTotalNote.textContent =
+            days >= 3
+                ? `For ${days} days — 20% multi-day discount applied`
+                : `For ${days} day${days > 1 ? "s" : ""}`;
+
+        kitList
+            .querySelectorAll<HTMLButtonElement>(".kit-panel__remove")
+            .forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.dataset.index);
+                    const removedName = kit[idx]?.name;
+                    kit = kit.filter((_, i) => i !== idx);
+                    renderKit();
+                    const addBtn = document.querySelector<HTMLButtonElement>(
+                        `[data-item-name="${removedName}"]`,
+                    );
+                    addBtn?.classList.remove("is-added");
+                });
+            });
+    }
+
+    daysInput?.addEventListener("input", renderKit);
+
+    // Quantity steppers
+    document
+        .querySelectorAll<HTMLElement>(".item-card__stepper")
+        .forEach((stepper) => {
+            const valueEl = stepper.querySelector<HTMLElement>(
+                ".item-card__qty-value",
+            )!;
+            stepper
+                .querySelectorAll<HTMLButtonElement>(".item-card__step")
+                .forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const delta = Number(btn.dataset.step);
+                        const current = Number(stepper.dataset.qty || "1");
+                        const next = Math.max(1, Math.min(20, current + delta));
+                        stepper.dataset.qty = String(next);
+                        valueEl.textContent = String(next);
+                    });
+                });
+        });
+
+    document
+        .querySelectorAll<HTMLButtonElement>(".item-card__add")
+        .forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const name = btn.dataset.itemName || "";
+                const rate = Number(btn.dataset.itemRate || 0);
+                const stepper = btn
+                    .closest(".item-card")
+                    ?.querySelector<HTMLElement>(".item-card__stepper");
+                const qty = Number(stepper?.dataset.qty || "1");
+
+                const existing = kit.find((i) => i.name === name);
+                if (existing) {
+                    existing.qty = qty;
+                } else {
+                    kit.push({ name, rate, qty });
+                }
+                btn.classList.add("is-added");
+                renderKit();
+            });
+        });
+
+    document.getElementById("kit-send")?.addEventListener("click", () => {
+        if (kit.length === 0) {
+            document
+                .querySelector("#quote")
+                ?.scrollIntoView({ behavior: "smooth" });
+            return;
+        }
+        const days = getDays();
+        const lines = kit
+            .map((i) => {
+                const lineTotal = effectiveRate(i.rate, days) * i.qty * days;
+                return `• ${i.name} ×${i.qty} — £${lineTotal.toFixed(0)} (${days} day${days > 1 ? "s" : ""})`;
+            })
+            .join("\n");
+        const total = kit.reduce(
+            (sum, i) => sum + effectiveRate(i.rate, days) * i.qty * days,
+            0,
+        );
+        const discountNote =
+            days >= 3
+                ? "\n(20% multi-day discount applied — 3+ day rental)"
+                : "";
+        const text = `Requested kit for ${days} day${days > 1 ? "s" : ""}:\n${lines}\n\nEstimated total: £${total.toFixed(0)}${discountNote}\n`;
+        document.dispatchEvent(
+            new CustomEvent("rental:prefill", {
+                detail: { text, append: false },
+            }),
+        );
+        document
+            .querySelector("#quote")
+            ?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    function applyFilter(category: string) {
+        document
+            .querySelectorAll<HTMLButtonElement>(".rental-filter")
+            .forEach((b) => {
+                b.classList.toggle(
+                    "is-active",
+                    b.dataset.category === category,
+                );
+            });
+        document.querySelectorAll<HTMLElement>(".item-card").forEach((card) => {
+            const show =
+                category === "All" || card.dataset.category === category;
+            card.style.display = show ? "flex" : "none";
+        });
+    }
+    document
+        .querySelectorAll<HTMLButtonElement>(".rental-filter")
+        .forEach((btn) => {
+            btn.addEventListener("click", () =>
+                applyFilter(btn.dataset.category || "All"),
+            );
+        });
+    document.addEventListener("rental:filter", (e) => {
+        const detail = (e as CustomEvent).detail;
+        if (detail?.category) applyFilter(detail.category);
+    });
+</script>

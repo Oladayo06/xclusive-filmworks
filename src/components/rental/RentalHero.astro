@@ -1,0 +1,292 @@
+---
+const heroImages = [
+    "/images/rentals/hero-1.jpg",
+    "/images/rentals/hero-2.jpg",
+    "/images/rentals/hero-3.jpg",
+];
+---
+
+<section class="hero-scroll-wrapper" id="hero-scroll-wrapper">
+    <div class="hero-scroll-sticky">
+        <div class="hero-scroll-images">
+            {heroImages.map((src, i) => (
+                <div
+                    class="hero-scroll-img"
+                    data-index={i}
+                    style={`background-image: url(${src});`}
+                ></div>
+            ))}
+        </div>
+        <div class="rental-hero__glow" aria-hidden="true"></div>
+
+        <div class="rental-hero__content">
+            <h1 class="rental-hero__title">
+                GEAR UP FOR
+                <br />
+                YOUR NEXT SHOOT
+            </h1>
+            <p class="rental-hero__eyebrow">Production Equipment Rental</p>
+            <p class="rental-hero__copy">
+                Reliable, production-ready equipment for film, TV, commercials,
+                podcasts, music videos, events and more. From cameras and
+                lighting to sound, grip and studio essentials.
+            </p>
+            <p class="rental-hero__note">
+                Pickup only — no delivery or shipping.
+            </p>
+
+            <div class="rental-hero__ctas">
+                <a href="#quote" class="rental-btn rental-btn--filled">
+                    Check Availability
+                </a>
+                <a href="#quote" class="rental-btn rental-btn--outline">
+                    Request a Quote
+                </a>
+                <a href="#catalogue" class="rental-btn rental-btn--ghost">
+                    Build Your Kit
+                </a>
+            </div>
+        </div>
+
+        <button class="hero-skip" id="hero-skip" aria-label="Skip intro">
+            Skip <span>↓</span>
+        </button>
+
+        <div class="hero-progress" aria-hidden="true">
+            {heroImages.map((_, i) => (
+                <span class="hero-progress__dot" data-dot={i}></span>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-scroll-wrapper {
+        position: relative;
+        height: 280vh; /* 3 images worth of scroll distance */
+    }
+    .hero-scroll-sticky {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        background: var(--color-bg);
+    }
+    .hero-scroll-images {
+        position: absolute;
+        inset: 0;
+    }
+    .hero-scroll-img {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-color: #0a0a0a; /* fallback while real photos aren't in yet */
+        opacity: 0;
+        transition: opacity 500ms ease;
+    }
+    .hero-scroll-img[data-index="0"] {
+        opacity: 1;
+    }
+    .hero-scroll-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(10, 10, 10, 0.55) 0%,
+            rgba(10, 10, 10, 0.75) 60%,
+            rgba(10, 10, 10, 0.9) 100%
+        );
+    }
+
+    .rental-hero__glow {
+        position: absolute;
+        inset: -20%;
+        background:
+            radial-gradient(
+                circle at 30% 20%,
+                rgba(201, 164, 99, 0.22),
+                transparent 55%
+            ),
+            radial-gradient(
+                circle at 80% 70%,
+                rgba(201, 164, 99, 0.12),
+                transparent 50%
+            );
+        filter: blur(60px);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .rental-hero__content {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        padding: 0 var(--section-padding-x);
+        line-height: 1.0;
+    }
+    .rental-hero__eyebrow {
+        font-family: var(--font-body);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 13px;
+        color: var(--color-accent-media);
+        margin-bottom: 16px;
+    }
+    .rental-hero__title {
+        font-family: var(--font-heading);
+        font-size: clamp(40px, 7vw, 84px);
+        line-height: 1.02;
+        color: #fff;
+        margin-bottom: 24px;
+    }
+    .rental-hero__copy {
+        font-family: var(--font-body);
+        font-size: clamp(15px, 1.4vw, 18px);
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 620px;
+    }
+    .rental-hero__note {
+        margin-top: 10px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-accent-media);
+    }
+    .rental-hero__ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 40px;
+    }
+
+    .rental-btn {
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        padding: 14px 28px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: all 220ms ease;
+        display: inline-block;
+    }
+    .rental-btn--filled {
+        background: var(--color-accent-media);
+        color: #141414;
+    }
+    .rental-btn--filled:hover {
+        background: #b38f4f;
+        transform: translateY(-2px);
+    }
+    .rental-btn--outline {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+    }
+    .rental-btn--outline:hover {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .rental-btn--ghost {
+        color: var(--color-accent-media);
+        border: 1px solid rgba(201, 164, 99, 0.4);
+    }
+    .rental-btn--ghost:hover {
+        background: rgba(201, 164, 99, 0.1);
+    }
+
+    .hero-skip {
+        position: absolute;
+        bottom: 28px;
+        right: var(--section-padding-x);
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 10px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        transition: border-color 200ms ease;
+    }
+    .hero-skip:hover {
+        border-color: var(--color-accent-media);
+    }
+    .hero-skip span {
+        font-size: 14px;
+    }
+
+    .hero-progress {
+        position: absolute;
+        bottom: 32px;
+        left: var(--section-padding-x);
+        z-index: 3;
+        display: flex;
+        gap: 8px;
+    }
+    .hero-progress__dot {
+        width: 24px;
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.25);
+        transition: background 250ms ease;
+    }
+    .hero-progress__dot.is-active {
+        background: var(--color-accent-media);
+    }
+
+    @media (max-width: 760px) {
+        .hero-scroll-wrapper {
+            height: 240vh;
+        }
+        .hero-progress {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    const wrapper = document.getElementById("hero-scroll-wrapper");
+    const images = document.querySelectorAll<HTMLElement>(".hero-scroll-img");
+    const dots = document.querySelectorAll<HTMLElement>(".hero-progress__dot");
+    const skipBtn = document.getElementById("hero-skip");
+    const total = images.length;
+
+    function onScroll() {
+        if (!wrapper) return;
+        const rect = wrapper.getBoundingClientRect();
+        const scrollable = wrapper.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        const activeIndex = Math.min(total - 1, Math.floor(progress * total));
+
+        images.forEach((img, i) => {
+            img.style.opacity = i === activeIndex ? "1" : "0";
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("is-active", i === activeIndex);
+        });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    skipBtn?.addEventListener("click", () => {
+        if (!wrapper) return;
+        const target =
+            wrapper.offsetTop + wrapper.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: target, behavior: "smooth" });
+    });
+</script>
