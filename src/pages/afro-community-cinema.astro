@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ACCHeader from "../components/acc/ACCHeader.astro";
+import ACCHero from "../components/acc/ACCHero.astro";
+import ACCEventCard from "../components/acc/ACCEventCard.astro";
+import ACCSuggestForm from "../components/acc/ACCSuggestForm.astro";
+import ACCVolunteer from "../components/acc/ACCVolunteer.astro";
+import ACCFooter from "../components/acc/ACCFooter.astro";
+import { thisMonthEvent, nextMonthEvent } from "../data/accEvents";
+---
+
+<BaseLayout
+    title="Afro Community Cinema | A Xclusive Filmworks Initiative"
+    description="A monthly celebration of Black and African film, art and culture. See this month's screening, what's coming next, and how to get involved."
+>
+    <ACCHeader />
+    <main>
+        <ACCHero />
+        <ACCEventCard
+            event={thisMonthEvent}
+            scale="primary"
+            theme="ink"
+            anchorId="this-month"
+        />
+        <ACCEventCard
+            event={nextMonthEvent}
+            scale="secondary"
+            theme="cream"
+            anchorId="next-month"
+        />
+        <ACCSuggestForm />
+        <ACCVolunteer />
+    </main>
+    <ACCFooter />
+</BaseLayout>

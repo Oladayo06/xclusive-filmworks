@@ -1,0 +1,146 @@
+---
+---
+
+<section id="suggest" class="acc-suggest">
+    <div class="acc-suggest__inner">
+        <p class="acc-eyebrow">Have A Film In Mind?</p>
+        <h2 class="acc-heading acc-suggest__title">
+            TELL US WHAT
+            <br />
+            YOU'D LIKE TO SEE.
+        </h2>
+        <p class="acc-suggest__prompt">
+            Got a film in mind? Suggest it for a future screening.
+        </p>
+
+        <form class="acc-form" id="acc-suggest-form">
+            <div class="acc-form__field">
+                <label for="acc-film-title">
+                    Film title <span>*</span>
+                </label>
+                <input
+                    id="acc-film-title"
+                    name="filmTitle"
+                    type="text"
+                    required
+                />
+            </div>
+            <div class="acc-form__row">
+                <div class="acc-form__field">
+                    <label for="acc-country">
+                        Country / Filmmaker (optional)
+                    </label>
+                    <input
+                        id="acc-country"
+                        name="countryOrFilmmaker"
+                        type="text"
+                    />
+                </div>
+                <div class="acc-form__field">
+                    <label for="acc-name">Your name (optional)</label>
+                    <input id="acc-name" name="name" type="text" />
+                </div>
+            </div>
+            <div class="acc-form__field">
+                <label for="acc-reason">Why this film? (optional)</label>
+                <textarea id="acc-reason" name="reason" rows="3"></textarea>
+            </div>
+            <div class="acc-form__field">
+                <label for="acc-email">Email (optional)</label>
+                <input id="acc-email" name="email" type="email" />
+                <p class="acc-form__privacy">
+                    We'll only use your email to follow up on this suggestion.
+                    We can't promise every suggestion will be screened.
+                </p>
+            </div>
+
+            <p class="form-status" data-status></p>
+            <button type="submit" class="acc-btn acc-btn--filled">
+                Send Your Suggestion
+            </button>
+        </form>
+    </div>
+</section>
+
+<style>
+    .acc-suggest {
+        background: var(--color-acc-ink);
+        padding: var(--section-padding-y) var(--section-padding-x);
+    }
+    .acc-suggest__inner {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+    .acc-suggest__title {
+        font-size: clamp(28px, 4vw, 42px);
+        color: #fff;
+        margin: 14px 0 16px;
+    }
+    .acc-suggest__prompt {
+        font-family: var(--font-body);
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 36px;
+    }
+
+    .acc-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .acc-form__row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+    @media (max-width: 560px) {
+        .acc-form__row {
+            grid-template-columns: 1fr;
+        }
+    }
+    .acc-form__field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .acc-form__field label {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: rgba(255, 255, 255, 0.55);
+    }
+    .acc-form__field label span {
+        color: var(--color-acc-clay);
+    }
+    .acc-form__field input,
+    .acc-form__field textarea {
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 6px;
+        padding: 12px 14px;
+        color: #fff;
+        resize: vertical;
+    }
+    .acc-form__field input:focus,
+    .acc-form__field textarea:focus {
+        outline: none;
+        border-color: var(--color-acc-brass);
+    }
+    .acc-form__privacy {
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 4px;
+    }
+</style>
+
+<script>
+    import { attachFormHandler } from "../../lib/formSubmit";
+    const form = document.getElementById(
+        "acc-suggest-form",
+    ) as HTMLFormElement | null;
+    if (form)
+        attachFormHandler(form, "Afro Community Cinema - Film Suggestion");
+</script>

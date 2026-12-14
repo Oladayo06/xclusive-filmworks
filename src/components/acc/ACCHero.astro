@@ -1,0 +1,141 @@
+---
+---
+
+<section class="acc-hero">
+    <div class="acc-hero__media" aria-hidden="true">
+        <video
+            class="acc-hero__video"
+            data-src="/videos/acc/hero-loop.mp4"
+            poster="/images/acc/hero-poster.jpg"
+            muted
+            loop
+            playsinline
+            preload="none"
+        ></video>
+    </div>
+    <div class="acc-hero__scrim" aria-hidden="true"></div>
+    <div class="acc-hero__grain" aria-hidden="true"></div>
+
+    <div class="acc-hero__content">
+        <p class="acc-eyebrow">A Xclusive Filmworks Initiative</p>
+        <h1 class="acc-heading acc-hero__title">
+            CULTURE.
+            <br />
+            CINEMA.
+            <br />
+            COMMUNITY.
+        </h1>
+        <p class="acc-hero__support">
+            A monthly celebration of Black and African film, art and culture.
+        </p>
+        <a href="#this-month" class="acc-btn acc-btn--filled acc-hero__cta">
+            View This Month's Screening
+        </a>
+    </div>
+
+    <div class="acc-hero__reel" aria-hidden="true">
+        {Array.from({ length: 14 }).map(() => (
+            <span></span>
+        ))}
+    </div>
+</section>
+
+<style>
+    .acc-hero {
+        position: relative;
+        min-height: 92svh;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        background: var(--color-acc-ink);
+        padding: 0 var(--section-padding-x) calc(var(--section-padding-y) * 0.8);
+    }
+    .acc-hero__media {
+        position: absolute;
+        inset: 0;
+    }
+    .acc-hero__video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .acc-hero__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(13, 11, 9, 0.35) 0%,
+            rgba(13, 11, 9, 0.55) 55%,
+            rgba(13, 11, 9, 0.92) 100%
+        );
+    }
+    .acc-hero__grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+        pointer-events: none;
+    }
+
+    .acc-hero__content {
+        position: relative;
+        z-index: 2;
+        max-width: 740px;
+    }
+    .acc-hero__title {
+        font-size: clamp(44px, 8vw, 96px);
+        color: #fff;
+        margin: 18px 0 20px;
+    }
+    .acc-hero__support {
+        font-family: var(--font-body);
+        font-size: clamp(15px, 1.4vw, 18px);
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 460px;
+        margin-bottom: 34px;
+    }
+
+    .acc-hero__reel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        z-index: 1;
+    }
+    .acc-hero__reel span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(176, 141, 87, 0.35);
+    }
+    @media (max-width: 760px) {
+        .acc-hero__reel {
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .acc-hero__video {
+            display: none;
+        }
+        .acc-hero__media {
+            background: var(--color-acc-ink) url("/images/acc/hero-poster.jpg")
+                center/cover;
+        }
+    }
+</style>
+
+<script>
+    const video = document.querySelector<HTMLVideoElement>(".acc-hero__video");
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (video && !prefersReducedMotion) {
+        video.src = video.dataset.src || "";
+        video.play().catch(() => {});
+    }
+</script>
