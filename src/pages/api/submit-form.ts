@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request }) => {
         // Turnstile verification
         const turnstileToken = body['cf-turnstile-response']
         if (!turnstileToken) {
-            return new Response(JSON.stringify({ error: 'Verification failed. Please try again.' }), {
+            return new Response(JSON.stringify({ error: 'No Turnstile token received by the backend.' }), {
                 status: 400,
                 headers: { 'Content-Type': 'application/json' },
             })
@@ -45,7 +45,9 @@ export const POST: APIRoute = async ({ request }) => {
         const verifyData = (await verifyRes.json()) as { success: boolean }
 
         if (!verifyData.success) {
-            return new Response(JSON.stringify({ error: 'Verification failed. Please try again.' }), {
+            return new Response(JSON.stringify({
+                error: `Verification failed: ${JSON.stringify((verifyData as any)['error-codes'] ?? 'unknown')}`
+            }), {
                 status: 400,
                 headers: { 'Content-Type': 'application/json' },
             })
