@@ -1,10 +1,13 @@
 ---
-
 ---
 
 <section class="media-cta" id="inquiry">
     <p class="label">● Start A Project</p>
-    <h2 class="heading">HAVE A BRAND TO BUILD<br />OR A STORY TO TELL?</h2>
+    <h2 class="heading">
+        HAVE A BRAND TO BUILD
+        <br />
+        OR A STORY TO TELL?
+    </h2>
     <p class="sub">
         Tell us what you're working on, what you want to achieve, and where you
         need creative support. We'll start with a conversation about your goals
@@ -62,15 +65,30 @@
                     name="message"
                     rows="4"
                     placeholder="Tell us what you're working on..."
-                    required></textarea>
+                    required
+                ></textarea>
             </label>
 
+            <input
+                type="text"
+                name="website"
+                class="acc-hp-field"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+            />
+            <div
+                class="cf-turnstile"
+                data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+            ></div>
+
             <div class="cta-buttons">
-                <button type="submit" class="btn-filled-media"
-                    >START A PROJECT →</button
-                >
-                <a href="/#contact" class="btn-outline-media">TALK TO OUR TEAM</a
-                >
+                <button type="submit" class="btn-filled-media">
+                    START A PROJECT →
+                </button>
+                <a href="/#contact" class="btn-outline-media">
+                    TALK TO OUR TEAM
+                </a>
             </div>
             <p class="form-status" data-status></p>
         </form>

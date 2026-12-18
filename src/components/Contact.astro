@@ -12,18 +12,18 @@ import FadeInSection from "./FadeInSection.tsx";
                 <p class="info-label">● LEAVE US A MESSAGE</p>
 
                 <p class="office">
-                    <strong>Europe Office:</strong> 35 Albert Road, Middlesbrough,
-                    England. TS1 1NS
+                    <strong>Europe Office:</strong> 35 Albert Road,
+                    Middlesbrough, England. TS1 1NS
                 </p>
 
                 <p class="office">
-                    <strong>Africa Office:</strong> [Block B, Flat 4, Doyin Estate,
-                    Satelite Town] · [Lagos Island, Lagos State]
+                    <strong>Africa Office:</strong> [Block B, Flat 4, Doyin
+                    Estate, Satelite Town] · [Lagos Island, Lagos State]
                 </p>
 
                 <p class="office">
-                    <strong>Contact:</strong> admin@xclusivefilmworks.com · +44 (UK)
-                    and (+234) 814-512-1660 (NG)
+                    <strong>Contact:</strong> admin@xclusivefilmworks.com · +44
+                    (UK) and (+234) 814-512-1660 (NG)
                 </p>
 
                 <p class="elsewhere-label">Elsewhere?</p>
@@ -69,10 +69,26 @@ import FadeInSection from "./FadeInSection.tsx";
                         name="message"
                         rows="4"
                         placeholder="Tell us which of our services you require..."
-                        required></textarea>
+                        required
+                    ></textarea>
                 </label>
 
-                <button type="submit" class="send-btn">SEND MESSAGE</button>
+                <input
+                    type="text"
+                    name="website"
+                    class="acc-hp-field"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true"
+                />
+                <div
+                    class="cf-turnstile"
+                    data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+                ></div>
+
+                <button type="submit" class="send-btn">
+                    SEND MESSAGE
+                </button>
                 <p class="form-status" data-status></p>
             </form>
         </div>

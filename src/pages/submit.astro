@@ -11,12 +11,16 @@ const submissionTypes = [
 ---
 
 <BaseLayout
-  title="Submit Your Project — Xclusive Filmworks"
-  description="Pitch a script, apply for a crew or casting role, or propose a partnership with Xclusive Filmworks."
+    title="Submit Your Project — Xclusive Filmworks"
+    description="Pitch a script, apply for a crew or casting role, or propose a partnership with Xclusive Filmworks."
 >
     <section class="submit-hero">
         <p class="label">● Submissions</p>
-        <h1 class="heading">GOT A STORY<br />TO TELL?</h1>
+        <h1 class="heading">
+            GOT A STORY
+            <br />
+            TO TELL?
+        </h1>
         <p class="sub">
             We're always looking for bold scripts, strong talent, and skilled
             crew. Whether you're pitching a project, applying to join a
@@ -87,7 +91,9 @@ const submissionTypes = [
                 SUBMISSION TYPE*
                 <select name="type" required>
                     <option value="">Select...</option>
-                    {submissionTypes.map((t) => <option value={t}>{t}</option>)}
+                    {submissionTypes.map((t) => (
+                        <option value={t}>{t}</option>
+                    ))}
                 </select>
             </label>
 
@@ -115,10 +121,26 @@ const submissionTypes = [
                     name="message"
                     rows="6"
                     placeholder="Tell us about your project, your experience, or what you're proposing..."
-                    required></textarea>
+                    required
+                ></textarea>
             </label>
 
-            <button type="submit" class="submit-btn">SUBMIT</button>
+            <input
+                type="text"
+                name="website"
+                class="acc-hp-field"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+            />
+            <div
+                class="cf-turnstile"
+                data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+            ></div>
+
+            <button type="submit" class="submit-btn">
+                SUBMIT
+            </button>
             <p class="form-status" data-status></p>
         </form>
     </section>

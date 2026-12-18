@@ -54,10 +54,28 @@
                 </p>
             </div>
 
+            <input
+                type="text"
+                name="website"
+                class="acc-hp-field"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+            />
+            <div
+                class="cf-turnstile"
+                data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+            ></div>
+
             <p class="form-status" data-status></p>
             <button type="submit" class="acc-btn acc-btn--filled">
                 Send Your Suggestion
             </button>
+
+            {/*<p class="form-status" data-status></p>
+            <button type="submit" class="acc-btn acc-btn--filled">
+                Send Your Suggestion
+            </button> */}
         </form>
     </div>
 </section>

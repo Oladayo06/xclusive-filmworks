@@ -72,13 +72,35 @@
                 ></textarea>
             </div>
 
+            {/*<p class="form-status" data-status></p> */}
+
+            <input
+                type="text"
+                name="website"
+                class="acc-hp-field"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+            />
+            <div
+                class="cf-turnstile"
+                data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+            ></div>
+
             <p class="form-status" data-status></p>
             <button
                 type="submit"
                 class="rental-btn rental-btn--filled rental-form__submit"
             >
                 Send Request
-            </button>
+            </button> 
+
+            {/*<button
+                type="submit"
+                class="rental-btn rental-btn--filled rental-form__submit"
+            >
+                Send Request
+            </button>*/}
         </form>
     </div>
 </section>

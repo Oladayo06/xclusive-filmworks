@@ -8,6 +8,15 @@ export const POST: APIRoute = async ({ request }) => {
         const body = (await request.json()) as Record<string, string>
         const { formType, name, email } = body
 
+        // Honeypot check — bots tend to fill every field, real users never see this one
+        if (body.website) {
+            // Pretend success so bots don't learn they were caught
+            return new Response(JSON.stringify({ success: true }), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' },
+            })
+        }
+
         if (!name || !email) {
             return new Response(JSON.stringify({ error: 'Missing required fields' }), {
                 status: 400,
@@ -15,7 +24,35 @@ export const POST: APIRoute = async ({ request }) => {
             })
         }
 
+        // Turnstile verification
+        const turnstileToken = body['cf-turnstile-response']
+        if (!turnstileToken) {
+            return new Response(JSON.stringify({ error: 'Verification failed. Please try again.' }), {
+                status: 400,
+                headers: { 'Content-Type': 'application/json' },
+            })
+        }
+
+        const turnstileSecret = (env as any).TURNSTILE_SECRET_KEY as string
+        const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                secret: turnstileSecret,
+                response: turnstileToken,
+            }),
+        })
+        const verifyData = (await verifyRes.json()) as { success: boolean }
+
+        if (!verifyData.success) {
+            return new Response(JSON.stringify({ error: 'Verification failed. Please try again.' }), {
+                status: 400,
+                headers: { 'Content-Type': 'application/json' },
+            })
+        }
+
         const emailBody = Object.entries(body)
+            .filter(([key]) => key !== 'cf-turnstile-response' && key !== 'website')
             .map(([key, value]) => `${key}: ${value}`)
             .join('\n')
 
@@ -29,7 +66,7 @@ export const POST: APIRoute = async ({ request }) => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                from: 'Xclusive Filmworks <admin@xclusivefilmworks.com>',
+                from: 'Xclusive Filmworks <hello@xclusivefilmworks.com>',
                 to: notifyEmail.split(',').map((email) => email.trim()),
                 reply_to: email,
                 subject: `New ${formType || 'Website'} Submission`,

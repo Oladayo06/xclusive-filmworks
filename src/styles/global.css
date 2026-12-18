@@ -320,6 +320,14 @@ h4 {
   border-color: rgba(13, 11, 9, 0.15);
 }
 
+.acc-hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 @media (max-width: 860px) {
   .nav-desktop {
     display: none;
