@@ -29,10 +29,13 @@ export function attachFormHandler(form: HTMLFormElement, formType: string) {
             })
 
             if (!res.ok) {
-                const message =
-                    res.status === 400
-                        ? 'Please fill in your name and email before submitting.'
-                        : 'Something went wrong. Please try again or email us directly.'
+                let message = 'Something went wrong. Please try again or email us directly.'
+                try {
+                    const data = (await res.json()) as { error?: string }
+                    if (data?.error) message = data.error
+                } catch {
+                    // response wasn't JSON — keep the generic fallback
+                }
                 throw new Error(message)
             }
 
