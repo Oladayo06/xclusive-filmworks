@@ -74,7 +74,7 @@ const tags = [
         <div class="about-hero-content">
             <p class="label">Who We Are</p>
             <h1 class="heading">
-                IDEAS THAT MOVE THE <span class="accent">WORLD</span>
+                WHAT WE <span class="accent">REPRESENT</span>...
             </h1>
             <p class="sub">
                 A full-spectrum creative and entertainment company that
@@ -178,15 +178,11 @@ const tags = [
         content: "";
         position: absolute;
         inset: -50%;
-        background: conic-gradient(
-            from 180deg at 50% 50%,
-            #0a0a0a 0deg,
-            #cc0000 90deg,
-            #0a0a0a 180deg,
-            #000000 270deg,
-            #cc0000 360deg
-        );
-        opacity: 0.12;
+        background:
+            radial-gradient(circle at 30% 30%, #cc0000 0%, transparent 60%),
+            radial-gradient(circle at 75% 70%, #cc0000 0%, transparent 55%),
+            linear-gradient(135deg, #0a0a0a 0%, #000000 100%);
+        opacity: 0.18;
         filter: blur(130px);
         z-index: 0;
         pointer-events: none;

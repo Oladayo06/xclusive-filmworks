@@ -1,6 +1,6 @@
 ---
 import FadeInSection from "./FadeInSection.tsx";
-import SectionLoop from "./SectionLoop.astro";
+import SectionImage from "./SectionImage.astro";
 
 const steps = [
     {
@@ -42,25 +42,28 @@ const steps = [
             <div class="text-col">
                 <p class="label">● Our Process</p>
                 <h2 class="heading">
-                    FROM FIRST CONVERSATION<br />TO FINAL DELIVERY.
+                    FROM FIRST CONVERSATION
+                    <br />
+                    TO FINAL DELIVERY.
                 </h2>
             </div>
 
             <div class="media-col">
-                <SectionLoop src="/videos/sections/process.mp4" />
+                <SectionImage
+                    src="/images/sections/production.jpg"
+                    alt="Our creative process"
+                />
             </div>
         </div>
 
         <div class="process-grid">
-            {
-                steps.map((s) => (
-                    <div class="process-step">
-                        <span class="step-number">{s.number}</span>
-                        <h3>{s.title}</h3>
-                        <p>{s.description}</p>
-                    </div>
-                ))
-            }
+            {steps.map((s) => (
+                <div class="process-step">
+                    <span class="step-number">{s.number}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.description}</p>
+                </div>
+            ))}
         </div>
     </section>
 </FadeInSection>

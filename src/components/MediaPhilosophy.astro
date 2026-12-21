@@ -1,6 +1,6 @@
 ---
 import ScrollRevealText from "./ScrollRevealText.tsx";
-import SectionLoop from "./SectionLoop.astro";
+import SectionImage from "./SectionImage.astro";
 
 const philosophy = `A brand is shaped by more than its logo. It is the way it looks, communicates, moves, and connects with people. We bring these elements together through thoughtful identity systems, visual storytelling, and digital experiences that give brands a recognisable presence across platforms.`;
 ---
@@ -10,7 +10,8 @@ const philosophy = `A brand is shaped by more than its logo. It is the way it lo
         <div class="text-col">
             <p class="label">● Creative Philosophy</p>
             <h2 class="heading">
-                A BRAND IS MORE THAN<br />
+                A BRAND IS MORE THAN
+                <br />
                 WHAT PEOPLE <span class="accent">SEE</span>.
             </h2>
             <div class="philosophy-text">
@@ -19,7 +20,10 @@ const philosophy = `A brand is shaped by more than its logo. It is the way it lo
         </div>
 
         <div class="media-col">
-            <SectionLoop src="/videos/sections/philosophyB.mp4" />
+            <SectionImage
+                src="/images/sections/brand.jpg"
+                alt="Creative direction and brand identity work"
+            />
         </div>
     </div>
 </section>

@@ -90,29 +90,10 @@ export default function ServicesAccordion() {
         <section
             ref={sectionRef}
             style={{
-                padding: '80px var(--section-padding-x)',
-                background: 'rgba(60, 60, 60, 0.7)',
+                padding: '60px var(--section-padding-x)',
+                background: '#ffffff',
             }}
         >
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 48 }}>
-                {['Creativity', 'Originality', 'Authenticity', 'Excellence', 'Impact'].map((t) => (
-                    <span
-                        key={t}
-                        style={{
-                            border: '1px solid rgba(255,255,255,0.25)',
-                            color: 'var(--color-accent-media)',
-                            padding: '8px 16px',
-                            borderRadius: 20,
-                            fontSize: 12,
-                            textTransform: 'uppercase',
-                            letterSpacing: 0.5,
-                        }}
-                    >
-                        {t}
-                    </span>
-                ))}
-            </div>
-
             <div>
                 {services.map((s, i) => {
                     const isExpanded = expanded === i
@@ -122,7 +103,7 @@ export default function ServicesAccordion() {
                         <div
                             key={s.number}
                             className="accordion-row"
-                            style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}
+                            style={{ borderBottom: '1px solid rgba(0,0,0,0.1)' }}
                         >
                             <div
                                 onClick={() => toggle(i)}
@@ -131,10 +112,10 @@ export default function ServicesAccordion() {
                                 style={{
                                     display: 'flex',
                                     alignItems: 'center',
-                                    gap: 24,
-                                    padding: '28px 16px',
+                                    gap: 16,
+                                    padding: '16px 16px',
                                     cursor: 'pointer',
-                                    background: isHighlighted ? 'rgba(201,164,99,0.06)' : 'transparent',
+                                    background: isHighlighted ? 'rgba(201,164,99,0.08)' : 'transparent',
                                     transition: 'background 0.25s ease',
                                 }}
                             >
@@ -151,8 +132,8 @@ export default function ServicesAccordion() {
                                 <span
                                     style={{
                                         fontFamily: 'var(--font-heading)',
-                                        fontSize: 'clamp(24px, 4vw, 44px)',
-                                        color: isHighlighted ? 'var(--color-accent-media)' : '#fff',
+                                        fontSize: 'clamp(20px, 3vw, 32px)',
+                                        color: isHighlighted ? 'var(--color-accent-media)' : '#111',
                                         flex: 1,
                                         transition: 'color 0.25s ease',
                                     }}
@@ -165,10 +146,10 @@ export default function ServicesAccordion() {
                                         opacity: isHighlighted ? 1 : 0.5,
                                         transform: isExpanded ? 'rotate(45deg)' : 'rotate(0deg)',
                                         transition: 'transform 0.3s ease, opacity 0.25s ease',
-                                        color: isHighlighted ? 'var(--color-accent-media)' : '#fff',
+                                        color: isHighlighted ? 'var(--color-accent-media)' : '#111',
                                     }}
                                 >
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7" />
                                         <polyline points="7 7 17 7 17 17" />
                                     </svg>
@@ -187,9 +168,9 @@ export default function ServicesAccordion() {
                                         style={{
                                             padding: '0 16px 28px 72px',
                                             maxWidth: 760,
-                                            fontSize: 'clamp(15px, 1.6vw, 18px)',
+                                            fontSize: 'clamp(14px, 1.4vw, 16px)',
                                             lineHeight: 1.7,
-                                            opacity: 0.8,
+                                            color: 'rgba(0,0,0,0.65)',
                                         }}
                                     >
                                         {s.description}
