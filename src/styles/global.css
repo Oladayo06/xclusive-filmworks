@@ -1,0 +1,341 @@
+@import '@fontsource/anton';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+
+:root {
+  --color-bg: #0a0a0a;
+  --color-text: #ffffff;
+  --color-accent-filmworks: #CC0000;
+  --color-accent-media: #E5C89C;
+  --color-accent-zone: #00A58C;
+  --color-surface-maroon: #170606;
+  --color-surface-bronze: #171209;
+  --font-heading: 'Anton', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --section-padding-x: clamp(30px, 7vw, 96px);
+  --section-padding-y: clamp(56px, 10vw, 100px);
+  --section-padding-y-lg: clamp(72px, 12vw, 120px);
+  --color-acc-ink: #0d0b09;
+  --color-acc-cream: #f3ebdd;
+  --color-acc-brass: #b08d57;
+  --color-acc-clay: #c1613f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  margin: 0;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 1px;
+  background: var(--link-accent, #cc0000);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--link-accent, #cc0000);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 60;
+}
+
+.nav-toggle svg {
+  width: 26px;
+  height: 26px;
+}
+
+.nav-mobile-panel {
+  position: fixed;
+  inset: 0;
+  height: 70dvh;
+  z-index: 55;
+  background-color: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(12px, 3.5vw, 20px);
+  padding: clamp(80px, 22vw, 110px) 24px 32px;
+  text-align: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+}
+
+.nav-mobile-panel.open {
+  transform: translateX(0);
+}
+
+.nav-mobile-panel a {
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 6vw, 26px);
+  max-width: 90vw;
+  word-break: break-word;
+}
+
+.form-status {
+  font-size: 13px;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+.form-status.success {
+  color: var(--color-accent-zone);
+}
+
+.form-status.error {
+  color: var(--color-accent-filmworks);
+}
+
+/* Equipment Rental page — shared section heading styles */
+.section-eyebrow {
+  font-family: var(--font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--color-accent-media);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+.section-copy {
+  font-family: var(--font-body);
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 560px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* Equipment Rental page — shared CTA button styles (used in Hero, Bundles, Catalogue) */
+.rental-btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 220ms ease;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+
+.rental-btn--filled {
+  background: var(--color-accent-media);
+  color: #141414;
+}
+
+.rental-btn--filled:hover {
+  background: #b38f4f;
+  transform: translateY(-2px);
+}
+
+.rental-btn--outline {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  background: transparent;
+}
+
+.rental-btn--outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rental-btn--ghost {
+  color: var(--color-accent-media);
+  border: 1px solid rgba(201, 164, 99, 0.4);
+  background: transparent;
+}
+
+.rental-btn--ghost:hover {
+  background: rgba(201, 164, 99, 0.1);
+}
+
+.acc-btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  transition: all 220ms ease;
+}
+
+.acc-btn--filled {
+  background: var(--color-acc-brass);
+  color: #15110b;
+}
+
+.acc-btn--filled:hover {
+  background: #c7a06a;
+  transform: translateY(-2px);
+}
+
+.acc-btn--outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  background: transparent;
+}
+
+.acc-btn--outline-light:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.acc-btn--outline-dark {
+  border: 1px solid rgba(13, 11, 9, 0.35);
+  color: var(--color-acc-ink);
+  background: transparent;
+}
+
+.acc-btn--outline-dark:hover {
+  border-color: var(--color-acc-ink);
+  background: rgba(13, 11, 9, 0.06);
+}
+
+.acc-btn--disabled {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: default;
+  pointer-events: none;
+}
+
+.acc-btn--disabled.on-cream {
+  border-color: rgba(13, 11, 9, 0.2);
+  color: rgba(13, 11, 9, 0.4);
+}
+
+.acc-eyebrow {
+  font-family: var(--font-body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  color: var(--color-acc-brass);
+}
+
+.acc-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.04;
+}
+
+.acc-status-pill {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.acc-status-pill--on-sale {
+  background: rgba(176, 141, 87, 0.18);
+  color: var(--color-acc-brass);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+}
+
+.acc-status-pill--sold-out {
+  background: rgba(193, 97, 63, 0.15);
+  color: var(--color-acc-clay);
+  border: 1px solid rgba(193, 97, 63, 0.4);
+}
+
+.acc-status-pill--coming-soon {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.acc-status-pill--coming-soon.on-cream {
+  background: rgba(13, 11, 9, 0.05);
+  color: rgba(13, 11, 9, 0.5);
+  border-color: rgba(13, 11, 9, 0.15);
+}
+
+.acc-hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+@import "tailwindcss";

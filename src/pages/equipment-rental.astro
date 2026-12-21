@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Footer from "../components/Footer.astro";
+import RentalHero from "../components/rental/RentalHero.astro";
+import RentalCategories from "../components/rental/RentalCategories.astro";
+import RentalBundles from "../components/rental/RentalBundles.astro";
+import RentalCatalogue from "../components/rental/RentalCatalogue.astro";
+import RentalPolicies from "../components/rental/RentalPolicies.astro";
+import RentalQuoteForm from "../components/rental/RentalQuoteForm.astro";
+import RentalHeader from "../components/RentalHeader.astro";
+---
+
+<BaseLayout
+    title="Equipment Rental | Xclusive Filmworks"
+    description="Hire cinema cameras, lenses, lighting, audio, grip and studio equipment for film, TV, commercial and content production. Pickup-only, UK. Request a quote online."
+>
+    <RentalHeader />
+    <main>
+        <RentalHero />
+        <RentalCategories />
+        <RentalBundles />
+        <RentalCatalogue />
+        <RentalPolicies />
+        <RentalQuoteForm />
+    </main>
+    {/*<Footer />*/}
+</BaseLayout>

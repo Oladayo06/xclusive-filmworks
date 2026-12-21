@@ -1,0 +1,19 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"compatibility_date": "2026-10-12",
+	"compatibility_flags": [
+		"global_fetch_strictly_public"
+	],
+	"name": "xclusive-filmworks",
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"vars": {
+		"NOTIFY_EMAIL": "oladayooyelowo26@gmail.com,admin@xclusivefilmworks.com"
+	},
+	"assets": {
+		"directory": "./dist",
+		"binding": "STATIC_ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

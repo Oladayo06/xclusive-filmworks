@@ -1,0 +1,140 @@
+---
+---
+
+<header class="acc-header">
+    <a href="#" class="acc-header__wordmark">
+        <img src="/images/acc/logo.PNG" alt="Afro Community Cinema" />
+    </a>
+
+    <nav class="acc-header__nav">
+        <a href="/">Home</a>
+        <a href="#this-month">This Month</a>
+        <a href="#suggest">Suggest a Film</a>
+        <a href="#volunteer">Volunteer</a>
+        <a href="#this-month" class="acc-btn acc-btn--filled acc-header__cta">
+            Book Tickets
+        </a>
+    </nav>
+
+    <button
+        class="acc-header__toggle"
+        id="acc-nav-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<div class="acc-mobile-panel" id="acc-mobile-panel">
+    <a href="/">Home</a>
+    <a href="#this-month">This Month</a>
+    <a href="#suggest">Suggest a Film</a>
+    <a href="#volunteer">Volunteer</a>
+    <a href="#this-month" class="acc-btn acc-btn--filled">
+        Book Tickets
+    </a>
+</div>
+
+<style>
+    .acc-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px var(--section-padding-x);
+        background: rgba(13, 11, 9, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(176, 141, 87, 0.2);
+    }
+    .acc-header__wordmark {
+        display: block;
+    }
+    .acc-header__wordmark img {
+        height: 48px;
+        width: 72px;
+        display: block;
+    }
+
+    .acc-header__nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+    }
+    .acc-header__nav a:not(.acc-btn) {
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.75);
+        text-decoration: none;
+        transition: color 200ms ease;
+    }
+    .acc-header__nav a:not(.acc-btn):hover {
+        color: var(--color-acc-brass);
+    }
+    .acc-header__cta {
+        padding: 10px 20px;
+        font-size: 12.5px;
+    }
+
+    .acc-header__toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+    }
+    .acc-header__toggle span {
+        width: 22px;
+        height: 2px;
+        background: #fff;
+        display: block;
+    }
+
+    .acc-mobile-panel {
+        display: none;
+        flex-direction: column;
+        gap: 18px;
+        padding: 24px var(--section-padding-x) 32px;
+        background: var(--color-acc-ink);
+        border-bottom: 1px solid rgba(176, 141, 87, 0.2);
+    }
+    .acc-mobile-panel.is-open {
+        display: flex;
+    }
+    .acc-mobile-panel a:not(.acc-btn) {
+        font-family: var(--font-body);
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    @media (max-width: 860px) {
+        .acc-header__nav {
+            display: none;
+        }
+        .acc-header__toggle {
+            display: flex;
+        }
+    }
+</style>
+
+<script>
+    const toggle = document.getElementById("acc-nav-toggle");
+    const panel = document.getElementById("acc-mobile-panel");
+    toggle?.addEventListener("click", () => {
+        const isOpen = panel?.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(!!isOpen));
+    });
+    panel?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            panel.classList.remove("is-open");
+            toggle?.setAttribute("aria-expanded", "false");
+        });
+    });
+</script>

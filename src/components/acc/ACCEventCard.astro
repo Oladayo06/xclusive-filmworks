@@ -1,0 +1,389 @@
+---
+import type { ACCEvent } from "../../data/accEvents";
+
+interface Props {
+    event: ACCEvent;
+    scale: "primary" | "secondary";
+    theme: "ink" | "cream";
+    anchorId: string;
+}
+const { event, scale, theme, anchorId } = Astro.props;
+
+const statusLabel =
+    event.ticket.status === "on-sale"
+        ? "On Sale"
+        : event.ticket.status === "sold-out"
+          ? "Sold Out"
+          : "Coming Soon";
+---
+
+<section
+    id={anchorId}
+    class={`acc-event acc-event--${scale} acc-event--${theme}`}
+>
+    <div class="acc-event__inner">
+        <p class="acc-eyebrow acc-event__label">{event.monthLabel}</p>
+
+        <div class="acc-event__layout">
+            <div class="acc-event__poster">
+                <img
+                    src={`/images/acc/${event.film.posterSlug}.jpg`}
+                    alt={`Poster for ${event.film.title}`}
+                    loading={scale === "primary" ? "eager" : "lazy"}
+                    onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('is-placeholder')"
+                />
+                <span
+                    class={`acc-status-pill acc-status-pill--${event.ticket.status} ${theme === "cream" ? "on-cream" : ""}`}
+                >
+                    {statusLabel}
+                </span>
+            </div>
+
+            <div class="acc-event__details">
+                <h2 class="acc-heading acc-event__title">{event.eventTitle}</h2>
+                <p class="acc-event__hook">{event.eventHook}</p>
+
+                <div class="acc-event__film-meta">
+                    <strong>{event.film.title}</strong>
+                    <span>
+                        {event.film.country} · {event.film.year} ·{" "}
+                        {event.film.runtime}
+                    </span>
+                    <span>
+                        {event.film.language}
+                        {event.film.subtitles
+                            ? ` · ${event.film.subtitles}`
+                            : ""}
+                    </span>
+                </div>
+                <p class="acc-event__synopsis">{event.film.synopsis}</p>
+
+                <div class="acc-event__screening">
+                    <div>
+                        <span>Date</span>
+                        {event.screening.date}
+                    </div>
+                    <div>
+                        <span>Doors / Start</span>
+                        {event.screening.doorsTime} /{" "}
+                        {event.screening.startTime}
+                    </div>
+                    <div>
+                        <span>Venue</span>
+                        {event.screening.venue}
+                    </div>
+                    <div>
+                        <span>Age Guidance</span>
+                        {event.screening.ageGuidance}
+                    </div>
+                </div>
+
+                {event.performances.length > 0 && (
+                    <div class="acc-event__performances">
+                        <p class="acc-event__performances-label">
+                            Live Programme
+                        </p>
+                        <div class="acc-event__performers">
+                            {event.performances.map((p) => (
+                                <div class="acc-performer">
+                                    <div class="acc-performer__photo">
+                                        <img
+                                            src={`/images/acc/performers/${p.photoSlug}.jpg`}
+                                            alt={p.name}
+                                            loading="lazy"
+                                            onerror="this.onerror=null;this.style.display='none'"
+                                        />
+                                    </div>
+                                    <div>
+                                        <p class="acc-performer__name">
+                                            {p.name}
+                                        </p>
+                                        <p class="acc-performer__discipline">
+                                            {p.discipline}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                <div class="acc-event__booking">
+                    <span class="acc-event__price">
+                        {event.ticket.price} per ticket
+                    </span>
+                    {event.ticket.status === "on-sale" && event.ticket.url ? (
+                        <a
+                            href={event.ticket.url}
+                            class={`acc-btn ${theme === "ink" ? "acc-btn--filled" : "acc-btn--filled"}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Book Tickets — {event.ticket.price}
+                        </a>
+                    ) : (
+                        <span
+                            class={`acc-btn acc-btn--disabled ${theme === "cream" ? "on-cream" : ""}`}
+                        >
+                            {event.ticket.status === "sold-out"
+                                ? "Sold Out"
+                                : "Get ticket"}
+                        </span>
+                    )}
+                    {event.ticket.feeNote && (
+                        <span class="acc-event__fee-note">
+                            {event.ticket.feeNote}
+                        </span>
+                    )}
+                </div>
+                {event.screening.mapUrl && (
+                    <a
+                        href={event.screening.mapUrl}
+                        class="acc-event__map-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View venue map ↗
+                    </a>
+                )}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .acc-event {
+        padding: var(--section-padding-y) var(--section-padding-x);
+    }
+    .acc-event--ink {
+        background: var(--color-acc-ink);
+    }
+    .acc-event--cream {
+        background: var(--color-acc-cream);
+    }
+    .acc-event__inner {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .acc-event__label {
+        margin-bottom: 18px;
+    }
+
+    .acc-event__layout {
+        display: grid;
+        grid-template-columns: 0.75fr 1.25fr;
+        gap: 48px;
+        align-items: start;
+    }
+    .acc-event--secondary .acc-event__layout {
+        grid-template-columns: 0.6fr 1fr;
+        gap: 36px;
+    }
+    @media (max-width: 860px) {
+        .acc-event__layout {
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+    }
+
+    .acc-event__poster {
+        position: relative;
+        aspect-ratio: 2 / 3;
+        border-radius: 6px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #2a221a, #15110c);
+    }
+    .acc-event--cream .acc-event__poster {
+        background: linear-gradient(135deg, #e7dcc5, #d8c9a8);
+    }
+    .acc-event__poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .acc-event__poster.is-placeholder::after {
+        content: "Poster coming soon";
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-body);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.4);
+        text-align: center;
+        padding: 20px;
+    }
+    .acc-event--cream .acc-event__poster.is-placeholder::after {
+        color: rgba(13, 11, 9, 0.4);
+    }
+    .acc-event__poster .acc-status-pill {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+    }
+
+    .acc-event__title {
+        font-size: clamp(28px, 3.6vw, 44px);
+        color: #fff;
+        margin-bottom: 10px;
+    }
+    .acc-event--cream .acc-event__title {
+        color: var(--color-acc-ink);
+    }
+    .acc-event--secondary .acc-event__title {
+        font-size: clamp(22px, 2.8vw, 32px);
+    }
+
+    .acc-event__hook {
+        font-family: var(--font-body);
+        font-style: italic;
+        color: var(--color-acc-brass);
+        margin-bottom: 20px;
+    }
+
+    .acc-event__film-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-family: var(--font-body);
+        margin-bottom: 14px;
+    }
+    .acc-event__film-meta strong {
+        color: #fff;
+        font-size: 16px;
+    }
+    .acc-event--cream .acc-event__film-meta strong {
+        color: var(--color-acc-ink);
+    }
+    .acc-event__film-meta span {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.55);
+    }
+    .acc-event--cream .acc-event__film-meta span {
+        color: rgba(13, 11, 9, 0.6);
+    }
+
+    .acc-event__synopsis {
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.75);
+        max-width: 560px;
+        margin-bottom: 26px;
+    }
+    .acc-event--cream .acc-event__synopsis {
+        color: rgba(13, 11, 9, 0.7);
+    }
+
+    .acc-event__screening {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+        padding: 18px 0;
+        border-top: 1px solid rgba(176, 141, 87, 0.25);
+        border-bottom: 1px solid rgba(176, 141, 87, 0.25);
+        margin-bottom: 26px;
+    }
+    .acc-event__screening div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .acc-event__screening span {
+        font-family: var(--font-body);
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-acc-brass);
+    }
+    .acc-event__screening div {
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        color: #fff;
+    }
+    .acc-event--cream .acc-event__screening div {
+        color: var(--color-acc-ink);
+    }
+
+    .acc-event__performances-label {
+        font-family: var(--font-body);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 12px;
+    }
+    .acc-event--cream .acc-event__performances-label {
+        color: rgba(13, 11, 9, 0.5);
+    }
+    .acc-event__performers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 26px;
+    }
+    .acc-performer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .acc-performer__photo {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: var(--color-acc-brass);
+        flex-shrink: 0;
+    }
+    .acc-performer__photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .acc-performer__name {
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: #fff;
+    }
+    .acc-event--cream .acc-performer__name {
+        color: var(--color-acc-ink);
+    }
+    .acc-performer__discipline {
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.5);
+    }
+    .acc-event--cream .acc-performer__discipline {
+        color: rgba(13, 11, 9, 0.55);
+    }
+
+    .acc-event__booking {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+    .acc-event__price {
+        font-family: var(--font-heading);
+        font-size: 15px;
+        color: var(--color-acc-brass);
+    }
+    .acc-event__fee-note {
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.45);
+    }
+    .acc-event--cream .acc-event__fee-note {
+        color: rgba(13, 11, 9, 0.5);
+    }
+    .acc-event__map-link {
+        display: inline-block;
+        margin-top: 16px;
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        color: var(--color-acc-brass);
+        text-decoration: underline;
+    }
+</style>

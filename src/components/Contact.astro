@@ -1,0 +1,400 @@
+---
+import FadeInSection from "./FadeInSection.tsx";
+---
+
+<FadeInSection client:visible>
+    <section class="contact" id="contact">
+        <p class="section-label">● Contact</p>
+        <h2 class="contact-heading">LET'S MAKE SOMETHING TOGETHER.</h2>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p class="info-label">● LEAVE US A MESSAGE</p>
+
+                <p class="office">
+                    <strong>Europe:</strong> 35 Albert Road, Middlesbrough,
+                    England. TS1 1NS
+                </p>
+
+                {/*<p class="office">
+                    <strong>Africa:</strong> [Block B, Flat 4, Doyin
+                    Estate, Satelite Town] · [Lagos Island, Lagos State]
+                </p>*/}
+
+                <p class="office">
+                    <strong>Contact:</strong> admin@xclusivefilmworks.com <br />{" "}
+                    +44 783-121-2234 (UK) <br /> (+234) 814-512-1660 (NG)
+                </p>
+
+                <p class="elsewhere-label">Elsewhere?</p>
+                <p class="social-link">Instagram — @Xclusivefilmworks</p>
+                <p class="social-link">Facebook — @XclusivefilmWorks</p>
+                <p class="social-link">X (Twitter) — @Xfilmworks</p>
+            </div>
+
+            <form class="contact-form">
+                <label>
+                    NAME*
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Your name"
+                        required
+                    />
+                </label>
+
+                <label>
+                    EMAIL*
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="you@gmail.com"
+                        required
+                    />
+                </label>
+
+                <label>
+                    LOCATION
+                    <select name="location">
+                        <option value="">Select...</option>
+                        <option value="af">Afghanistan</option>
+                        <option value="al">Albania</option>
+                        <option value="dz">Algeria</option>
+                        <option value="ad">Andorra</option>
+                        <option value="ao">Angola</option>
+                        <option value="ag">Antigua and Barbuda</option>
+                        <option value="ar">Argentina</option>
+                        <option value="am">Armenia</option>
+                        <option value="au">Australia</option>
+                        <option value="at">Austria</option>
+                        <option value="az">Azerbaijan</option>
+                        <option value="bs">Bahamas</option>
+                        <option value="bh">Bahrain</option>
+                        <option value="bd">Bangladesh</option>
+                        <option value="bb">Barbados</option>
+                        <option value="by">Belarus</option>
+                        <option value="be">Belgium</option>
+                        <option value="bz">Belize</option>
+                        <option value="bj">Benin</option>
+                        <option value="bt">Bhutan</option>
+                        <option value="bo">Bolivia</option>
+                        <option value="ba">Bosnia and Herzegovina</option>
+                        <option value="bw">Botswana</option>
+                        <option value="br">Brazil</option>
+                        <option value="bn">Brunei</option>
+                        <option value="bg">Bulgaria</option>
+                        <option value="bf">Burkina Faso</option>
+                        <option value="bi">Burundi</option>
+                        <option value="cv">Cabo Verde</option>
+                        <option value="kh">Cambodia</option>
+                        <option value="cm">Cameroon</option>
+                        <option value="ca">Canada</option>
+                        <option value="cf">Central African Republic</option>
+                        <option value="td">Chad</option>
+                        <option value="cl">Chile</option>
+                        <option value="cn">China</option>
+                        <option value="co">Colombia</option>
+                        <option value="km">Comoros</option>
+                        <option value="cg">Congo</option>
+                        <option value="cd">Congo (DRC)</option>
+                        <option value="cr">Costa Rica</option>
+                        <option value="ci">Côte d'Ivoire</option>
+                        <option value="hr">Croatia</option>
+                        <option value="cu">Cuba</option>
+                        <option value="cy">Cyprus</option>
+                        <option value="cz">Czechia</option>
+                        <option value="dk">Denmark</option>
+                        <option value="dj">Djibouti</option>
+                        <option value="dm">Dominica</option>
+                        <option value="do">Dominican Republic</option>
+                        <option value="ec">Ecuador</option>
+                        <option value="eg">Egypt</option>
+                        <option value="sv">El Salvador</option>
+                        <option value="gq">Equatorial Guinea</option>
+                        <option value="er">Eritrea</option>
+                        <option value="ee">Estonia</option>
+                        <option value="sz">Eswatini</option>
+                        <option value="et">Ethiopia</option>
+                        <option value="fj">Fiji</option>
+                        <option value="fi">Finland</option>
+                        <option value="fr">France</option>
+                        <option value="ga">Gabon</option>
+                        <option value="gm">Gambia</option>
+                        <option value="ge">Georgia</option>
+                        <option value="de">Germany</option>
+                        <option value="gh">Ghana</option>
+                        <option value="gr">Greece</option>
+                        <option value="gd">Grenada</option>
+                        <option value="gt">Guatemala</option>
+                        <option value="gn">Guinea</option>
+                        <option value="gw">Guinea-Bissau</option>
+                        <option value="gy">Guyana</option>
+                        <option value="ht">Haiti</option>
+                        <option value="hn">Honduras</option>
+                        <option value="hu">Hungary</option>
+                        <option value="is">Iceland</option>
+                        <option value="in">India</option>
+                        <option value="id">Indonesia</option>
+                        <option value="ir">Iran</option>
+                        <option value="iq">Iraq</option>
+                        <option value="ie">Ireland</option>
+                        <option value="il">Israel</option>
+                        <option value="it">Italy</option>
+                        <option value="jm">Jamaica</option>
+                        <option value="jp">Japan</option>
+                        <option value="jo">Jordan</option>
+                        <option value="kz">Kazakhstan</option>
+                        <option value="ke">Kenya</option>
+                        <option value="ki">Kiribati</option>
+                        <option value="kw">Kuwait</option>
+                        <option value="kg">Kyrgyzstan</option>
+                        <option value="la">Laos</option>
+                        <option value="lv">Latvia</option>
+                        <option value="lb">Lebanon</option>
+                        <option value="ls">Lesotho</option>
+                        <option value="lr">Liberia</option>
+                        <option value="ly">Libya</option>
+                        <option value="li">Liechtenstein</option>
+                        <option value="lt">Lithuania</option>
+                        <option value="lu">Luxembourg</option>
+                        <option value="mg">Madagascar</option>
+                        <option value="mw">Malawi</option>
+                        <option value="my">Malaysia</option>
+                        <option value="mv">Maldives</option>
+                        <option value="ml">Mali</option>
+                        <option value="mt">Malta</option>
+                        <option value="mh">Marshall Islands</option>
+                        <option value="mr">Mauritania</option>
+                        <option value="mu">Mauritius</option>
+                        <option value="mx">Mexico</option>
+                        <option value="fm">Micronesia</option>
+                        <option value="md">Moldova</option>
+                        <option value="mc">Monaco</option>
+                        <option value="mn">Mongolia</option>
+                        <option value="me">Montenegro</option>
+                        <option value="ma">Morocco</option>
+                        <option value="mz">Mozambique</option>
+                        <option value="mm">Myanmar</option>
+                        <option value="na">Namibia</option>
+                        <option value="nr">Nauru</option>
+                        <option value="np">Nepal</option>
+                        <option value="nl">Netherlands</option>
+                        <option value="nz">New Zealand</option>
+                        <option value="ni">Nicaragua</option>
+                        <option value="ne">Niger</option>
+                        <option value="ng">Nigeria</option>
+                        <option value="kp">North Korea</option>
+                        <option value="mk">North Macedonia</option>
+                        <option value="no">Norway</option>
+                        <option value="om">Oman</option>
+                        <option value="pk">Pakistan</option>
+                        <option value="pw">Palau</option>
+                        <option value="pa">Panama</option>
+                        <option value="pg">Papua New Guinea</option>
+                        <option value="py">Paraguay</option>
+                        <option value="pe">Peru</option>
+                        <option value="ph">Philippines</option>
+                        <option value="pl">Poland</option>
+                        <option value="pt">Portugal</option>
+                        <option value="qa">Qatar</option>
+                        <option value="ro">Romania</option>
+                        <option value="ru">Russia</option>
+                        <option value="rw">Rwanda</option>
+                        <option value="kn">Saint Kitts and Nevis</option>
+                        <option value="lc">Saint Lucia</option>
+                        <option value="vc">
+                            Saint Vincent and the Grenadines
+                        </option>
+                        <option value="ws">Samoa</option>
+                        <option value="sm">San Marino</option>
+                        <option value="st">São Tomé and Príncipe</option>
+                        <option value="sa">Saudi Arabia</option>
+                        <option value="sn">Senegal</option>
+                        <option value="rs">Serbia</option>
+                        <option value="sc">Seychelles</option>
+                        <option value="sl">Sierra Leone</option>
+                        <option value="sg">Singapore</option>
+                        <option value="sk">Slovakia</option>
+                        <option value="si">Slovenia</option>
+                        <option value="sb">Solomon Islands</option>
+                        <option value="so">Somalia</option>
+                        <option value="za">South Africa</option>
+                        <option value="kr">South Korea</option>
+                        <option value="ss">South Sudan</option>
+                        <option value="es">Spain</option>
+                        <option value="lk">Sri Lanka</option>
+                        <option value="sd">Sudan</option>
+                        <option value="sr">Suriname</option>
+                        <option value="se">Sweden</option>
+                        <option value="ch">Switzerland</option>
+                        <option value="sy">Syria</option>
+                        <option value="tw">Taiwan</option>
+                        <option value="tj">Tajikistan</option>
+                        <option value="tz">Tanzania</option>
+                        <option value="th">Thailand</option>
+                        <option value="tl">Timor-Leste</option>
+                        <option value="tg">Togo</option>
+                        <option value="to">Tonga</option>
+                        <option value="tt">Trinidad and Tobago</option>
+                        <option value="tn">Tunisia</option>
+                        <option value="tr">Turkey</option>
+                        <option value="tm">Turkmenistan</option>
+                        <option value="tv">Tuvalu</option>
+                        <option value="ug">Uganda</option>
+                        <option value="ua">Ukraine</option>
+                        <option value="ae">United Arab Emirates</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="us">United States</option>
+                        <option value="uy">Uruguay</option>
+                        <option value="uz">Uzbekistan</option>
+                        <option value="vu">Vanuatu</option>
+                        <option value="va">Vatican City</option>
+                        <option value="ve">Venezuela</option>
+                        <option value="vn">Vietnam</option>
+                        <option value="ye">Yemen</option>
+                        <option value="zm">Zambia</option>
+                        <option value="zw">Zimbabwe</option>
+                        <option value="other">Other</option>
+                    </select>
+                </label>
+
+                <label>
+                    LET'S WORK TOGETHER
+                    <textarea
+                        name="message"
+                        rows="4"
+                        placeholder="Tell us which of our services you require..."
+                        required
+                    ></textarea>
+                </label>
+
+                <input
+                    type="text"
+                    name="website"
+                    class="acc-hp-field"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true"
+                />
+                <div
+                    class="cf-turnstile"
+                    data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+                ></div>
+
+                <button type="submit" class="send-btn">
+                    SEND MESSAGE
+                </button>
+                <p class="form-status" data-status></p>
+            </form>
+        </div>
+    </section>
+</FadeInSection>
+
+<style>
+    .contact {
+        padding: var(--section-padding-y) var(--section-padding-x);
+    }
+
+    .section-label {
+        color: var(--color-accent-filmworks);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .contact-heading {
+        font-family: var(--font-heading);
+        font-size: clamp(32px, 5vw, 56px);
+        margin: 16px 0 56px;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+    }
+
+    .info-label {
+        color: var(--color-accent-filmworks);
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .office {
+        opacity: 0.8;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+    }
+
+    .elsewhere-label {
+        color: var(--color-accent-filmworks);
+        font-weight: 700;
+        margin-top: 24px;
+        margin-bottom: 8px;
+    }
+
+    .social-link {
+        opacity: 0.75;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        opacity: 0.7;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        background: #111;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 4px;
+        padding: 12px 14px;
+        color: var(--color-text);
+        font-family: var(--font-body);
+        font-size: 14px;
+    }
+
+    .contact-form textarea {
+        resize: vertical;
+    }
+
+    .send-btn {
+        background: var(--color-accent-filmworks);
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 14px 28px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        width: fit-content;
+    }
+
+    @media (max-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    import { attachFormHandler } from "../lib/formSubmit";
+
+    const form = document.querySelector<HTMLFormElement>(".contact-form");
+    if (form) attachFormHandler(form, "Homepage Contact");
+</script>
